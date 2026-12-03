@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
     'contact_number', 'contact_number_2', 'whatsapp_number', 'contact_email',
     'address', 'google_map_link', 'instagram_link', 'facebook_link', 'youtube_link',
     'gst_number', 'general_inclusions', 'general_exclusions',
+    'elfsight_widget_id', 'sociablekit_widget_id',
 ])]
 class Setting extends Model
 {
@@ -19,6 +20,7 @@ class Setting extends Model
         'business_name', 'primary_color', 'contact_number', 'contact_number_2', 'whatsapp_number',
         'contact_email', 'address', 'google_map_link', 'instagram_link',
         'facebook_link', 'youtube_link', 'gst_number', 'general_inclusions', 'general_exclusions',
+        'elfsight_widget_id', 'sociablekit_widget_id',
     ];
 
     public const array BRANDING_FILES = [

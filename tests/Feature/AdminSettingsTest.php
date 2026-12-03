@@ -38,6 +38,42 @@ class AdminSettingsTest extends TestCase
         $this->assertDatabaseCount('settings', 0);
     }
 
+    public function test_google_review_widgets_are_hidden_until_configured_and_can_be_cleared_independently(): void
+    {
+        $elfsightId = '1cfa75d2-a167-4f0a-8e2f-44a348d524ab';
+        $sociablekitId = '12345678';
+
+        $this->get('/')->assertOk()->assertDontSee('google-reviews-heading');
+
+        $this->actingAs(User::factory()->create())->put('/admin/settings', [
+            'elfsight_widget_id' => $elfsightId,
+            'sociablekit_widget_id' => $sociablekitId,
+        ])->assertRedirect('/admin/settings');
+
+        $this->get('/')->assertOk()
+            ->assertSee('elfsight-app-'.$elfsightId)
+            ->assertSee('https://widgets.sociablekit.com/google-reviews/iframe/'.$sociablekitId);
+
+        $this->put('/admin/settings', [
+            'elfsight_widget_id' => '',
+            'sociablekit_widget_id' => $sociablekitId,
+        ])->assertRedirect('/admin/settings');
+
+        $this->get('/')->assertOk()
+            ->assertDontSee('elfsightcdn.com/platform.js')
+            ->assertSee('https://widgets.sociablekit.com/google-reviews/iframe/'.$sociablekitId);
+    }
+
+    public function test_google_review_widget_settings_reject_urls_and_embed_markup(): void
+    {
+        $this->actingAs(User::factory()->create())->putJson('/admin/settings', [
+            'elfsight_widget_id' => '<script src="https://example.com/widget.js"></script>',
+            'sociablekit_widget_id' => 'https://example.com/12345678',
+        ])->assertUnprocessable()->assertJsonValidationErrors(['elfsight_widget_id', 'sociablekit_widget_id']);
+
+        $this->assertDatabaseCount('settings', 0);
+    }
+
     public function test_first_save_creates_singleton_with_all_content_fields_and_normalized_lists(): void
     {
         $this->actingAs(User::factory()->create())->put('/admin/settings', [

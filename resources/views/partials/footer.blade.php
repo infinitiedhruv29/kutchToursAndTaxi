@@ -76,7 +76,8 @@
     </div>
 
     <!-- COPYRIGHT SUBFOOTER -->
-    <div class="mt-12 pt-6 border-t border-white/10 text-center text-xs text-white/45 px-[5%]">
+    <div class="mx-auto mt-12 flex max-w-[1240px] flex-col gap-2 border-t border-white/10 px-[5%] pt-6 text-center text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between sm:text-left">
         <p>© {{ date('Y') }} Kutch Tours & Taxi. All rights reserved. Crafted with authentic Kutchi hospitality.</p>
+        <p class="shrink-0">Made with <span aria-label="love" role="img">❤️</span> By <a id="footer-link-developer" href="https://infinitietech.com/" target="_blank" rel="noopener noreferrer" class="text-[#DCA134] hover:underline focus-visible:underline">Infinitietech</a></p>
     </div>
 </footer>

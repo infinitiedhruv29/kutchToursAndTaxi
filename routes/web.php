@@ -124,6 +124,22 @@ Route::get('/view-clear', function () {
     }
 })->withoutMiddleware('web')->name('view.clear');
 
+Route::get('/optimize-clean', function () {
+    try {
+        $exitCode = Artisan::call('optimize:clear');
+        $output = trim(Artisan::output());
+        $message = $exitCode === 0 ? 'Optimization caches cleared successfully.' : 'Unable to clear optimization caches.';
+
+        return response($output !== '' ? $output : $message, $exitCode === 0 ? 200 : 500)
+            ->header('Content-Type', 'text/plain; charset=UTF-8')
+            ->header('Cache-Control', 'no-store');
+    } catch (\Throwable $exception) {
+        report($exception);
+
+        return response('Unable to clear optimization caches.', 500);
+    }
+})->withoutMiddleware('web')->name('optimize.clear');
+
 Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('guest')->group(function () {
         Route::get('login', [AuthController::class, 'create'])->name('login');

@@ -1662,3 +1662,25 @@ The project includes a robust administrative management portal for taxi routes, 
       4. Root `.htaccess` for Apache rewrite and security isolation, plus admin maintenance web routes (`/storage-link`, `/migrate`, `/seed-taxi-routes`, `/view-clear`).
 - **Pending Tasks**:
   - None. Working tree is clean on `main`.
+
+---
+
+### Google Review Widgets, Footer Attribution & Optimize Clean Route
+- **Date**: 2026-12-03
+- **Feature**: Add Google Review Widget Settings, Footer Attribution & `/optimize-clean` Route
+- **Files Modified / Created**:
+  - `database/migrations/2026_12_03_000000_add_google_review_widget_ids_to_settings_table.php` (created)
+  - `app/Models/Setting.php`
+  - `app/Http/Requests/Admin/UpdateSettingsRequest.php`
+  - `resources/views/admin/settings/edit.blade.php`
+  - `resources/views/index.blade.php`
+  - `resources/views/partials/footer.blade.php`
+  - `routes/web.php`
+  - `tests/Feature/AdminSettingsTest.php`
+  - `PROJECT_HISTORY.md`
+- **Logic Changes**:
+  - Added `elfsight_widget_id` and `sociablekit_widget_id` columns to `settings` table, fillable attributes, validation rules, admin settings UI fields, conditional frontend rendering on `index.blade.php`, and feature tests in `AdminSettingsTest.php`.
+  - Updated `partials/footer.blade.php` subfooter with developer attribution link.
+  - Added `/optimize-clean` route in `routes/web.php` to run `optimize:clear`.
+- **Pending Tasks**:
+  - None. Committed to local `main`.

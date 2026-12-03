@@ -132,6 +132,16 @@
             </div>
         </x-admin.card>
 
+        <x-admin.card title="Google Reviews"
+            description="Connect your Google Business Profile in each provider’s dashboard, then enter the widget IDs. Leave a field blank to hide its widget.">
+            <div class="grid gap-5 p-5 sm:p-6 md:grid-cols-2">
+                <x-admin.field name="elfsight_widget_id" label="Elfsight widget ID" :value="$settings->elfsight_widget_id"
+                    maxlength="36" hint="For the rating badge, copy the UUID after elfsight-app- in the embed code." />
+                <x-admin.field name="sociablekit_widget_id" label="SociableKIT widget ID" :value="$settings->sociablekit_widget_id"
+                    maxlength="20" inputmode="numeric" hint="For the review carousel, copy the numeric ID from the end of the iframe URL." />
+            </div>
+        </x-admin.card>
+
         <x-admin.card title="Package defaults"
             description="General inclusions and exclusions for future package pages and documents.">
             <div class="grid gap-5 p-5 sm:p-6 md:grid-cols-2">

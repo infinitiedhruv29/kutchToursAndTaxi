@@ -603,6 +603,23 @@
             <p class="text-[#6B7A8D] text-sm mt-2">Hear directly from families, groups, and solo travellers who hired our cabs and explored Kutch with us.</p>
         </div>
 
+        @if ($settings->elfsight_widget_id || $settings->sociablekit_widget_id)
+            <section class="mb-10" aria-labelledby="google-reviews-heading">
+                <h3 id="google-reviews-heading" class="mb-4 text-center font-display text-lg font-bold text-[#16100E]">Google Reviews</h3>
+                @if ($settings->elfsight_widget_id)
+                    <script src="https://elfsightcdn.com/platform.js" async></script>
+                    <div class="mx-auto mb-4 max-w-[230px]">
+                        <div class="elfsight-app-{{ $settings->elfsight_widget_id }}" data-elfsight-app-lazy></div>
+                    </div>
+                @endif
+                @if ($settings->sociablekit_widget_id)
+                    <iframe src="https://widgets.sociablekit.com/google-reviews/iframe/{{ $settings->sociablekit_widget_id }}"
+                        title="Google reviews for Kutch Tours &amp; Taxi" loading="lazy" width="100%" height="500"
+                        class="block rounded-[14px] border border-[#e5e7eb] bg-white"></iframe>
+                @endif
+            </section>
+        @endif
+
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             @foreach($testimonials as $test)
                 <div class="testimonial-card bg-white p-6 rounded-[14px] border border-[#e5e7eb] shadow-sm flex flex-col justify-between">

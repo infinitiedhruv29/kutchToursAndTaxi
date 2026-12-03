@@ -1,8 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'Photo Gallery — Kutch Tours & Taxi')
+@section('title', 'White Rann, Mandvi & Dholavira Photos | Kutch Tours & Taxi')
+@section('meta_description', 'See photos of White Rann, Mandvi Beach, Dholavira and the Road to Heaven as you plan your taxi trip from Bhuj.')
+@section('og_title', 'White Rann, Mandvi & Dholavira Photos | Kutch Tours & Taxi')
+@section('og_description', 'See photos of White Rann, Mandvi Beach, Dholavira and the Road to Heaven as you plan your taxi trip from Bhuj.')
 @section('canonical', route('gallery'))
-@section('meta_description', 'Explore stunning photos of the White Rann of Kutch, Dholavira, Mandvi Beach, Vijay Vilas Palace, Prag Mahal, and authentic Kutchi handicrafts.')
 @section('page_name', 'Gallery')
 
 @section('content')
@@ -22,10 +24,10 @@
             Visual Journey
         </span>
         <h1 class="font-display text-[2.2rem] md:text-[3.2rem] font-extrabold text-white leading-tight mb-3">
-            Glimpses of Extraordinary Kutch
+            A Look at Where Your Kutch Trip Could Take You
         </h1>
         <p class="text-white/70 text-sm md:text-base max-w-[560px] mx-auto">
-            From the infinite salt flats of White Rann to 5,000-year-old Harappan ruins and golden coastal sunsets.
+            Salt flats stretching to the horizon, sunsets on the Mandvi coast, and the long drive to Dholavira. Browse the gallery and pick the places you’d like to visit.
         </p>
     </div>
 </div>
@@ -120,7 +122,7 @@
         <div class="mt-16 text-center bg-[#F6F3EC] p-8 rounded-[10px] border border-[#e5e7eb]">
             <h3 class="font-display font-bold text-xl text-[#16100E] mb-2">Want to experience these wonders in person?</h3>
             <p class="text-[#6B7A8D] text-xs max-w-[500px] mx-auto mb-5">
-                Book a personalized tour package or rent a clean AC cab with local driver in minutes.
+                Book a personalized tour package or rent a clean AC taxi with local driver in minutes.
             </p>
             <a id="btn-gallery-wa-cta"
                href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Hi! I saw your gallery and want to plan a tour to Kutch.') }}"

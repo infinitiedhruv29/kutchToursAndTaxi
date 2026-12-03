@@ -1,7 +1,9 @@
 @extends('layouts.app')
 
-@section('title', 'Kutch Tours and Taxi - Rann of Kutch Taxi and Tour Booking')
-@section('og_title', 'Kutch Tours and Taxi - Rann of Kutch Taxi and Tour Booking')
+@section('title', 'Bhuj Taxi Booking for Kutch Trips | Kutch Tours & Taxi')
+@section('meta_description', 'Book a private AC taxi from Bhuj Airport or Railway Station to White Rann, Mandvi or Dholavira. Compare routes and fares, then enquire on WhatsApp.')
+@section('og_title', 'Bhuj Taxi Booking for Kutch Trips | Kutch Tours & Taxi')
+@section('og_description', 'Book a private AC taxi from Bhuj Airport or Railway Station to White Rann, Mandvi or Dholavira. Compare routes and fares, then enquire on WhatsApp.')
 @section('page_name', 'Home')
 
 @section('schema_json')
@@ -44,7 +46,7 @@
     {
       "@@type": "TaxiService",
       "@@id": "{{ route('home') }}#taxiservice",
-      "name": "Kutch Tours & Taxi - Cab Service",
+      "name": "Kutch Tours & Taxi - Taxi Service",
       "provider": {
         "@@id": "{{ route('home') }}#agency"
       },
@@ -58,7 +60,7 @@
         "Ahmedabad",
         "Rajkot"
       ],
-      "serviceType": "Tourist Taxi, Outstation Cabs, Railway Station & Airport Pickup, Day Sightseeing Rental"
+      "serviceType": "Tourist Taxi, Outstation Taxis, Railway Station & Airport Pickup, Day Sightseeing Rental"
     }@if(isset($faqs) && $faqs->isNotEmpty()),
     {
       "@@type": "FAQPage",
@@ -100,28 +102,28 @@
         <!-- H1 Headline (SEO Focused with Kutch Holidays fadeUp animation) -->
         <h1 class="font-display text-[2.4rem] sm:text-[3.4rem] lg:text-[4.2rem] font-extrabold leading-[1.1] text-white"
             style="animation: fadeUp 0.7s 0.1s cubic-bezier(0.16, 1, 0.3, 1) both;">
-            Reliable Taxi &amp; Tour Services in <span class="accent" style="color: var(--orange);">Kutch</span>
+            Your Kutch Trip Starts with a <span class="accent" style="color: var(--orange);">Taxi from Bhuj</span>
         </h1>
 
         <!-- Subheading -->
         <p class="hero-sub text-white/80 text-base sm:text-lg leading-[1.7] max-w-[680px] mt-5"
            style="animation: fadeUp 0.7s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;">
-            From Bhuj Railway Station &amp; Airport pick-ups to the infinite White Salt Desert at Dhordo and scenic Road to Heaven at Dholavira — well-maintained AC cabs, verified local drivers, and transparent per-km billing with zero hidden charges.
+            From a sunrise at White Rann to an evening on Mandvi Beach, make the journey your own. Book a private AC taxi from Bhuj Airport or Railway Station, compare fares, and arrange your ride on WhatsApp.
         </p>
 
         <!-- Centered CTAs -->
         <div class="hero-actions flex justify-center items-center gap-4 mt-8 flex-wrap"
              style="animation: fadeUp 0.7s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;">
             <a id="link-hero-whatsapp"
-               href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Hi! I want to book a taxi in Kutch. Please share cab options and fares.') }}"
+               href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Hi! I want to book a taxi in Kutch. Please share taxi options and fares.') }}"
                target="_blank"
                class="btn-primary"
                style="background:#25D366;color:#fff;padding:13px 28px;border-radius:8px;font-weight:700;font-size:0.95rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;">
                 <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" /></svg>
-                <span>Instant WhatsApp Booking</span>
+                <span>Book on WhatsApp</span>
             </a>
             <a id="link-hero-explore-taxis" href="#taxi-routes" class="btn-outline-white" style="border:1.5px solid rgba(255,255,255,0.3);background:rgba(255,255,255,0.06);color:#fff;padding:13px 24px;border-radius:8px;font-weight:700;font-size:0.95rem;text-decoration:none;display:inline-flex;align-items:center;gap:8px;backdrop-filter:blur(6px);">
-                View Taxi Routes &amp; Fares
+                Explore Routes &amp; Fares
             </a>
             @if($packages->isNotEmpty())
             <a id="link-hero-explore-packages" href="{{ route('packages') }}" class="btn-outline-white" style="display:none;" aria-hidden="true">
@@ -154,7 +156,7 @@
              style="animation: fadeUp 0.7s 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;">
             <div class="hstat text-center">
                 <div class="hstat-num font-display text-[1.5rem] sm:text-[2rem] font-extrabold text-white leading-none">11+</div>
-                <div class="hstat-lbl text-[0.66rem] sm:text-[0.72rem] text-white/60 mt-1.5 uppercase tracking-wider font-semibold">AC Cab Fleet</div>
+                <div class="hstat-lbl text-[0.66rem] sm:text-[0.72rem] text-white/60 mt-1.5 uppercase tracking-wider font-semibold">AC Taxi Fleet</div>
             </div>
             <div class="hstat text-center">
                 <div class="hstat-num font-display text-[1.5rem] sm:text-[2rem] font-extrabold text-white leading-none">1,200+</div>
@@ -173,20 +175,20 @@
     <div class="ticker-track">
         <div class="ticker-group">
             <span class="text-white/95 text-[0.78rem] font-semibold tracking-wider px-6 inline-flex items-center gap-2">White Rann of Kutch Taxi <span class="text-white/40">✦</span></span>
-            <span class="text-white/95 text-[0.78rem] font-semibold tracking-wider px-6 inline-flex items-center gap-2">Road to Heaven Dholavira Cab <span class="text-white/40">✦</span></span>
+            <span class="text-white/95 text-[0.78rem] font-semibold tracking-wider px-6 inline-flex items-center gap-2">Road to Heaven Dholavira Taxi <span class="text-white/40">✦</span></span>
             <span class="text-white/95 text-[0.78rem] font-semibold tracking-wider px-6 inline-flex items-center gap-2">Bhuj Railway Station &amp; Airport Pickup <span class="text-white/40">✦</span></span>
             <span class="text-white/95 text-[0.78rem] font-semibold tracking-wider px-6 inline-flex items-center gap-2">Mandvi Beach &amp; Vijay Vilas Palace <span class="text-white/40">✦</span></span>
             <span class="text-white/95 text-[0.78rem] font-semibold tracking-wider px-6 inline-flex items-center gap-2">Kalo Dungar (Black Hill) <span class="text-white/40">✦</span></span>
-            <span class="text-white/95 text-[0.78rem] font-semibold tracking-wider px-6 inline-flex items-center gap-2">Outstation Cabs to Ahmedabad &amp; Rajkot <span class="text-white/40">✦</span></span>
+            <span class="text-white/95 text-[0.78rem] font-semibold tracking-wider px-6 inline-flex items-center gap-2">Outstation Taxis to Ahmedabad &amp; Rajkot <span class="text-white/40">✦</span></span>
             <span class="text-white/95 text-[0.78rem] font-semibold tracking-wider px-6 inline-flex items-center gap-2">Transparent Per-Km Rates <span class="text-white/40">✦</span></span>
         </div>
         <div class="ticker-group" aria-hidden="true">
             <span class="text-white/95 text-[0.78rem] font-semibold tracking-wider px-6 inline-flex items-center gap-2">White Rann of Kutch Taxi <span class="text-white/40">✦</span></span>
-            <span class="text-white/95 text-[0.78rem] font-semibold tracking-wider px-6 inline-flex items-center gap-2">Road to Heaven Dholavira Cab <span class="text-white/40">✦</span></span>
+            <span class="text-white/95 text-[0.78rem] font-semibold tracking-wider px-6 inline-flex items-center gap-2">Road to Heaven Dholavira Taxi <span class="text-white/40">✦</span></span>
             <span class="text-white/95 text-[0.78rem] font-semibold tracking-wider px-6 inline-flex items-center gap-2">Bhuj Railway Station &amp; Airport Pickup <span class="text-white/40">✦</span></span>
             <span class="text-white/95 text-[0.78rem] font-semibold tracking-wider px-6 inline-flex items-center gap-2">Mandvi Beach &amp; Vijay Vilas Palace <span class="text-white/40">✦</span></span>
             <span class="text-white/95 text-[0.78rem] font-semibold tracking-wider px-6 inline-flex items-center gap-2">Kalo Dungar (Black Hill) <span class="text-white/40">✦</span></span>
-            <span class="text-white/95 text-[0.78rem] font-semibold tracking-wider px-6 inline-flex items-center gap-2">Outstation Cabs to Ahmedabad &amp; Rajkot <span class="text-white/40">✦</span></span>
+            <span class="text-white/95 text-[0.78rem] font-semibold tracking-wider px-6 inline-flex items-center gap-2">Outstation Taxis to Ahmedabad &amp; Rajkot <span class="text-white/40">✦</span></span>
             <span class="text-white/95 text-[0.78rem] font-semibold tracking-wider px-6 inline-flex items-center gap-2">Transparent Per-Km Rates <span class="text-white/40">✦</span></span>
         </div>
     </div>
@@ -198,7 +200,7 @@
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
             <div>
                 <span class="text-[#9E2A2B] text-[0.74rem] font-bold uppercase tracking-widest block mb-1">Fixed &amp; Transparent Fares</span>
-                <h2 class="font-display text-[1.8rem] md:text-[2.6rem] font-bold text-[#16100E]">Popular Kutch Taxi Routes</h2>
+                <h2 class="font-display text-[1.8rem] md:text-[2.6rem] font-bold text-[#16100E]">Popular Taxi Routes from Bhuj</h2>
                 <p class="text-[#6B7A8D] text-sm mt-1 max-w-[560px]">Fixed and transparent taxi fares for point-to-point transfers and full-day sightseeing with local drivers. Toll and parking at actuals.</p>
             </div>
             <a href="{{ route('taxi') }}" class="text-[#9E2A2B] font-bold text-sm hover:underline mt-4 md:mt-0 inline-flex items-center gap-1">
@@ -221,13 +223,13 @@
                             ? '₹' . number_format((float) $defaultFare->round_trip_fare)
                             : ($route->forward_round_trip_fare ? '₹' . number_format((float) $route->forward_round_trip_fare) : ($route->forward_one_way_fare ? '₹' . number_format((float) $route->forward_one_way_fare) : 'Price on request')));
 
-                    $initVehName = $defaultVeh?->display_name ?? 'Standard Cab';
+                    $initVehName = $defaultVeh?->display_name ?? 'Standard Taxi';
 
                     $initSpecs = '';
                     if ($defaultVeh) {
                         $initSpecs = '₹' . round($defaultVeh->price_per_km ?? 13) . '/km • Avg ' . ($defaultVeh->min_km_per_day ?? 300) . ' km/day';
                     } else {
-                        $initSpecs = 'AC Cab with Driver';
+                        $initSpecs = 'AC Taxi with Driver';
                     }
                 @endphp
                 <div class="route-card bg-white p-6 rounded-[14px] border border-[#e5e7eb] shadow-sm flex flex-col justify-between group"
@@ -285,7 +287,7 @@
                                 </select>
                             @else
                                 <span class="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md text-[0.72rem] font-medium">
-                                    Standard AC Cab
+                                    Standard AC Taxi
                                 </span>
                             @endif
                             <div class="mt-1.5 space-y-0.5">
@@ -323,7 +325,7 @@
     <div class="max-w-[1240px] mx-auto">
         <div class="text-center max-w-[620px] mx-auto mb-12">
             <span class="text-[#9E2A2B] text-[0.74rem] font-bold uppercase tracking-widest block mb-1">Comfort &amp; Safety</span>
-            <h2 class="font-display text-[1.8rem] md:text-[2.6rem] font-bold text-[#16100E]">Our Clean AC Taxi Fleet</h2>
+            <h2 class="font-display text-[1.8rem] md:text-[2.6rem] font-bold text-[#16100E]">Find the Right Taxi for Your Trip</h2>
             <p class="text-[#6B7A8D] text-sm mt-2">Well-maintained air-conditioned sedans, SUVs, and luxury Tempo Travellers ready for local sightseeing and outstation road trips.</p>
         </div>
 
@@ -334,18 +336,18 @@
                         <!-- Vehicle Image Container with Zoom effect -->
                         <div class="h-[150px] rounded-[10px] overflow-hidden bg-[#F6F4EE] mb-4 flex items-center justify-center p-2 relative">
                             <img src="{{ $veh->image_url }}"
-                                 alt="{{ $veh->image_alt ?? ($veh->name . ' AC cab for hire in Kutch') }}"
+                                 alt="{{ $veh->image_alt ?? ($veh->name . ' AC taxi for hire in Kutch') }}"
                                  class="w-full h-full object-contain vehicle-thumb-img transition-transform duration-500 group-hover:scale-108">
                         </div>
                         
                         <!-- Badges -->
                         <div class="flex items-center justify-between text-xs text-[#6B7A8D] mb-1.5">
-                            <span class="font-bold text-[#b47a16] uppercase tracking-wide text-[0.7rem] bg-[#DCA134]/15 px-2 py-0.5 rounded-full">{{ $veh->type->name ?? 'Cab' }}</span>
+                            <span class="font-bold text-[#b47a16] uppercase tracking-wide text-[0.7rem] bg-[#DCA134]/15 px-2 py-0.5 rounded-full">{{ $veh->type->name ?? 'Taxi' }}</span>
                             <span class="bg-[#F6F4EE] text-[#334155] px-2 py-0.5 rounded text-[0.7rem] font-semibold border border-black/5">👥 {{ $veh->capacity->label ?? '4 Seater' }}</span>
                         </div>
                         
                         <h4 class="font-display font-bold text-base text-[#16100E] mb-1 group-hover:text-[#DCA134] transition-colors">{{ $veh->name }}</h4>
-                        <p class="text-[#6B7A8D] text-xs mb-3 leading-relaxed">{{ $veh->notes ?? 'Clean AC cab with luggage carrier and verified driver' }}</p>
+                        <p class="text-[#6B7A8D] text-xs mb-3 leading-relaxed">{{ $veh->notes ?? 'Clean AC taxi with luggage carrier and verified driver' }}</p>
                     </div>
 
                     <div class="pt-3.5 border-t border-[#f3f4f6]">
@@ -438,14 +440,14 @@
             <!-- Card 4: Sanitized AC Fleet -->
             <div class="relative min-h-[320px] rounded-[12px] overflow-hidden border border-black/10 shadow-sm hover:shadow-xl transition-all duration-300 group flex flex-col justify-end p-6">
                 <img src="{{ asset('images/kutch_taxi_hero.webp') }}"
-                     alt="Clean sanitized AC taxi cabs in Kutch"
+                     alt="Clean sanitized AC taxis in Kutch"
                      class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
                 <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-black/30 group-hover:via-black/50 transition-colors"></div>
                 <div class="relative z-10 text-white">
                     <span class="inline-block text-[0.68rem] font-bold tracking-widest text-[#DCA134] uppercase mb-1.5 font-display">
                         04 • Comfort &amp; Safety
                     </span>
-                    <h3 class="font-display font-bold text-lg text-white mb-2 leading-snug">Sanitized &amp; AC Cabs</h3>
+                    <h3 class="font-display font-bold text-lg text-white mb-2 leading-snug">Sanitized &amp; AC Taxis</h3>
                     <p class="text-white/80 text-xs leading-relaxed line-clamp-3">Mechanically inspected vehicles with working high-cooling AC, luggage roof carriers, and clean comfortable seating.</p>
                 </div>
             </div>
@@ -600,7 +602,7 @@
         <div class="text-center max-w-[600px] mx-auto mb-12">
             <span class="text-[#9E2A2B] text-[0.74rem] font-bold uppercase tracking-widest block mb-1">Traveller Experiences</span>
             <h2 class="font-display text-[1.8rem] md:text-[2.6rem] font-bold text-[#16100E]">What Our Guests Say</h2>
-            <p class="text-[#6B7A8D] text-sm mt-2">Hear directly from families, groups, and solo travellers who hired our cabs and explored Kutch with us.</p>
+            <p class="text-[#6B7A8D] text-sm mt-2">Hear directly from families, groups, and solo travellers who hired our taxis and explored Kutch with us.</p>
         </div>
 
         @if ($settings->elfsight_widget_id || $settings->sociablekit_widget_id)
@@ -699,7 +701,7 @@
 
         const roundtrip = opt.getAttribute('data-roundtrip');
         const specs = opt.getAttribute('data-specs');
-        const vehName = opt.getAttribute('data-veh-name') || 'Cab';
+        const vehName = opt.getAttribute('data-veh-name') || 'Taxi';
         const routeTitle = card.getAttribute('data-route-title') || 'Taxi Route';
         const waNumber = card.getAttribute('data-wa-number') || '';
 

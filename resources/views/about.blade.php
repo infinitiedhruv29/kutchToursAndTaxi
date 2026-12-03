@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'About Us — Kutch Tours & Taxi | Local Bhuj Travel & Cab Experts')
+@section('title', 'About Kutch Tours & Taxi | Bhuj Taxi Service')
+@section('meta_description', 'Meet the Kutch Tours & Taxi team and see how we arrange private taxis from Bhuj for airport pickups, sightseeing and outstation trips.')
+@section('og_title', 'About Kutch Tours & Taxi | Bhuj Taxi Service')
+@section('og_description', 'Meet the Kutch Tours & Taxi team and see how we arrange private taxis from Bhuj for airport pickups, sightseeing and outstation trips.')
 @section('canonical', route('about'))
-@section('meta_description', 'Learn about Kutch Tours & Taxi, Bhuj premier local tour agency and cab service. Expert Kutchi drivers, clean AC fleet, transparent fares, and authentic desert hospitality.')
-@section('meta_keywords', 'about kutch tours and taxi, tour agency in bhuj, taxi service bhuj, kutch travel experts, local tour guide bhuj, rann of kutch cabs')
+@section('meta_keywords', 'about kutch tours and taxi, tour agency in bhuj, taxi service bhuj, kutch travel experts, local tour guide bhuj, rann of kutch taxis')
 
-@section('og_title', 'About Us — Kutch Tours & Taxi')
-@section('og_description', 'Born and based in Bhuj. Reliable AC cabs, expert local drivers, transparent per-km billing, and authentic desert travel guidance.')
 @section('og_image', asset('images/kutch_about_culture.webp'))
 @section('og_url', route('about'))
 
@@ -58,13 +58,13 @@
         </div>
         <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-3"
               style="background: rgba(var(--orange-rgb, 220, 161, 52), 0.16); color: var(--orange); border: 1px solid rgba(var(--orange-rgb, 220, 161, 52), 0.35);">
-            ✦ Local Hospitality & Cab Hire
+            ✦ Local Hospitality & Taxi Hire
         </span>
         <h1 class="font-display text-[2.2rem] md:text-[3.2rem] font-extrabold text-white leading-tight mb-3">
-            Welcome to Kutch Tours & Taxi
+            Meet the Team Behind Your Kutch Trip
         </h1>
         <p class="text-white/70 text-sm md:text-base max-w-[620px] mx-auto leading-relaxed">
-            Born and based in Bhuj. We are local drivers and tour curators delivering spotless AC cabs, transparent per-km billing, and memorable desert journeys across Gujarat.
+            A good trip starts with the details. Where should we pick you up? How much room do you need? Where would you like to stop along the way? At Kutch Tours &amp; Taxi, we use those details to help you plan a private taxi trip from Bhuj.
         </p>
     </div>
 </div>
@@ -107,15 +107,12 @@
                 Who We Are
             </span>
             <h2 class="font-display text-[1.85rem] md:text-[2.4rem] font-bold text-[#16100E] leading-snug mb-4">
-                Kutch Isn't Just Our Route — It's Our Home
+                From Your First Pickup to Your Last Stop
             </h2>
             
             <div class="text-[#4b5563] text-sm leading-relaxed space-y-3.5 mb-6">
                 <p>
-                    We started <strong>Kutch Tours & Taxi</strong> in Bhuj with a clear principle: travelers visiting Kutch deserve spotless cars, honest per-km taxi rates, and native drivers who treat them like family.
-                </p>
-                <p>
-                    No call-center intermediaries or third-party aggregators. From airport pickups at Bhuj and White Rann permits to the breathtaking 30-km Road to Heaven, we handle every road detail so you can travel with complete ease.
+                    Tell us what you have in mind, whether it’s a station pickup, a day in the White Rann, or a drive with several stops. We’ll help you choose a taxi for your group and luggage and explain the fare before you book.
                 </p>
             </div>
 
@@ -182,9 +179,9 @@
 
             <!-- Action CTAs -->
             <div class="flex items-center gap-3.5 flex-wrap">
-                <a id="link-about-taxi" href="{{ route('taxi') }}" 
+                <a id="link-about-taxi" href="{{ route('contact') }}"
                    class="btn-primary inline-flex items-center gap-2 text-white font-bold text-xs py-3 px-6 rounded-[8px] transition-all">
-                    <span>View Cab Rates</span>
+                    <span>Talk to Us About Your Trip</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                 </a>
                 @if(\App\Models\Package::where('is_published', true)->exists())
@@ -215,7 +212,7 @@
                          class="w-full h-[140px] object-cover">
                     <div class="p-2.5 bg-white text-left">
                         <span class="text-[0.7rem] font-bold text-[#16100E] block leading-tight">Road to Heaven</span>
-                        <span class="text-[0.65rem] text-[#6B7A8D]">Daily private cab trips</span>
+                        <span class="text-[0.65rem] text-[#6B7A8D]">Daily private taxi trips</span>
                     </div>
                 </div>
 
@@ -241,7 +238,7 @@
 
         <div class="p-6 rounded-[12px] text-center border border-white/10" style="background: rgba(255, 255, 255, 0.03);">
             <div class="font-display text-[2.2rem] md:text-[2.6rem] font-extrabold" style="color: var(--orange);">1,200+</div>
-            <div class="text-white font-bold text-xs mt-1">Trips & Cabs Dispatched</div>
+            <div class="text-white font-bold text-xs mt-1">Trips & Taxis Dispatched</div>
             <div class="text-white/60 text-[0.75rem] mt-0.5">White Rann, Dholavira & Mandvi</div>
         </div>
 
@@ -276,7 +273,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Card 01: Spotless Cabs -->
+            <!-- Card 01: Spotless Taxis -->
             <div class="about-service-card relative bg-white border border-[#e5e7eb] rounded-[16px] p-6 sm:p-7 flex flex-col group">
                 <span class="absolute top-5 right-6 font-display font-extrabold text-[3.8rem] text-[#16100E]/[0.06] select-none leading-none group-hover:text-[var(--orange)]/15 transition-colors">
                     01
@@ -289,7 +286,7 @@
                         <circle cx="17" cy="17" r="2"/>
                     </svg>
                 </div>
-                <h3 class="font-display font-bold text-[1.15rem] text-[#16100E] mb-2">Spotless & Sanitized Cabs</h3>
+                <h3 class="font-display font-bold text-[1.15rem] text-[#16100E] mb-2">Spotless & Sanitized Taxis</h3>
                 <p class="text-xs text-[#6B7A8D] leading-relaxed mb-5">
                     Clean cabins, strong air-conditioning, and daily maintenance on every Dzire, Ertiga, and Innova Crysta.
                 </p>
@@ -390,7 +387,7 @@
                     </span>
                 </div>
 
-                <a href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Hi! Please share transparent cab rates for my Kutch travel.') }}"
+                <a href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Hi! Please share transparent taxi rates for my Kutch travel.') }}"
                    class="mt-auto border border-emerald-500/30 hover:border-emerald-500 text-emerald-600 bg-emerald-500/[0.04] hover:bg-[#25D366] hover:text-white py-2 px-3.5 rounded-full font-bold text-[0.78rem] transition-all duration-300 w-full justify-center flex items-center gap-1.5"
                    target="_blank">
                     <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -429,7 +426,7 @@
                     </span>
                 </div>
 
-                <a href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Hi! I want to inquire about Kutch tour and cab bookings.') }}"
+                <a href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Hi! I want to inquire about Kutch tour and taxi bookings.') }}"
                    class="mt-auto border border-emerald-500/30 hover:border-emerald-500 text-emerald-600 bg-emerald-500/[0.04] hover:bg-[#25D366] hover:text-white py-2 px-3.5 rounded-full font-bold text-[0.78rem] transition-all duration-300 w-full justify-center flex items-center gap-1.5"
                    target="_blank">
                     <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>

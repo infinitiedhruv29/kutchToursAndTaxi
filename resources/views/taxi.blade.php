@@ -1,9 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Affordable Taxi Services in Kutch & Bhuj — Cab Booking | Kutch Tours & Taxi')
+@section('title', 'Kutch Taxi Routes & Fares | Kutch Tours & Taxi')
+@section('meta_description', 'Compare AC taxi options and fares from Bhuj to White Rann, Mandvi and Dholavira. Check pickup options and request a quote on WhatsApp.')
+@section('og_title', 'Kutch Taxi Routes & Fares | Kutch Tours & Taxi')
+@section('og_description', 'Compare AC taxi options and fares from Bhuj to White Rann, Mandvi and Dholavira. Check pickup options and request a quote on WhatsApp.')
 @section('canonical', route('taxi'))
-@section('meta_description', 'Reliable and affordable taxi services in Kutch & Bhuj. Best rates for outstation tours, Bhuj airport transfers & local sightseeing. Private AC cabs. Book now on WhatsApp!')
-@section('meta_keywords', 'taxi service in kutch, taxi in bhuj, kutch cab booking, bhuj airport taxi, car rental kutch, outstation cabs bhuj, bhuj to ahmedabad taxi')
+@section('meta_keywords', 'taxi service in kutch, taxi in bhuj, kutch taxi booking, bhuj airport taxi, car rental kutch, outstation taxis bhuj, bhuj to ahmedabad taxi')
 
 @section('schema_json')
 <script type="application/ld+json">
@@ -15,7 +17,7 @@
       "@@id": "{{ route('taxi') }}#service",
       "name": "Kutch & Bhuj Taxi Services",
       "url": "{{ route('taxi') }}",
-      "serviceType": "Car Rental & Outstation Cab Booking",
+      "serviceType": "Car Rental & Outstation Taxi Booking",
       "provider": {
         "@@type": "TravelAgency",
         "name": "Kutch Tours & Taxi",
@@ -67,10 +69,10 @@
             Reliable & Comfortable
         </span>
         <h1 class="font-display text-[2.2rem] md:text-[3.2rem] font-extrabold text-white leading-tight mb-3">
-            Taxi Services in Kutch & Bhuj
+            Your Route, Your Ride
         </h1>
         <p class="text-white/70 text-sm md:text-base max-w-[560px] mx-auto">
-            City rides, outstation trips, Bhuj airport/railway transfers & desert sightseeing with experienced local drivers and comfortable AC cabs.
+            Heading to White Rann, taking the Road to Heaven to Dholavira, or planning a beach day in Mandvi? Compare taxi routes from Bhuj, choose a vehicle for your group, and check the estimated fare before you book.
         </p>
     </div>
 </div>
@@ -103,7 +105,7 @@
         </div>
         <div>
             <img src="{{ asset('images/kutch_taxi_hero.webp') }}"
-                 alt="Comfortable AC taxi cab service in Kutch Bhuj"
+                 alt="Comfortable AC taxi service in Kutch Bhuj"
                  class="w-full h-[320px] object-cover rounded-[10px] border border-[#e5e7eb] shadow-sm">
         </div>
     </div>
@@ -187,7 +189,7 @@
 
         <div class="text-center max-w-[600px] mx-auto mb-10">
             <span class="text-[#9E2A2B] text-xs font-bold uppercase tracking-widest block mb-1">Our Fleet</span>
-            <h2 class="font-display text-[1.8rem] md:text-[2.6rem] font-bold text-[#16100E]">Choose Your Rental Cab</h2>
+            <h2 class="font-display text-[1.8rem] md:text-[2.6rem] font-bold text-[#16100E]">Choose Your Rental Taxi</h2>
             <p class="text-[#6B7A8D] text-sm mt-2">Filter by passenger capacity or vehicle category to find the ideal car for your group.</p>
         </div>
 
@@ -252,7 +254,7 @@
                         </div>
                         <div class="flex items-center gap-1.5 flex-wrap mb-2">
                             <span class="border border-[var(--orange)]/35 text-[var(--orange)] text-[0.68rem] font-bold py-0.5 px-2.5 rounded-full uppercase">{{ $veh->capacity->label ?? '4 Seater' }}</span>
-                            <span class="border border-[var(--orange)]/35 text-[var(--orange)] text-[0.68rem] font-bold py-0.5 px-2.5 rounded-full uppercase">{{ $veh->type->name ?? 'Cab' }}</span>
+                            <span class="border border-[var(--orange)]/35 text-[var(--orange)] text-[0.68rem] font-bold py-0.5 px-2.5 rounded-full uppercase">{{ $veh->type->name ?? 'Taxi' }}</span>
                             <span class="border border-[var(--orange)]/35 text-[var(--orange)] text-[0.68rem] font-bold py-0.5 px-2.5 rounded-full uppercase">AC</span>
                         </div>
                         <h3 class="font-display font-bold text-base text-[#16100E] mb-1">{{ $veh->name }}</h3>
@@ -305,7 +307,7 @@
         <div class="text-center max-w-[680px] mx-auto mb-10">
             <span class="text-[#9E2A2B] text-xs font-bold uppercase tracking-widest block mb-1">Fixed Fares</span>
             <h2 class="font-display text-[1.8rem] md:text-[2.6rem] font-bold text-[#16100E]">Popular Kutch Taxi Route Rates</h2>
-            <p class="text-[#6B7A8D] text-sm mt-2">Choose any vehicle from the dropdown to view its exact 12-hr route fare and per-km rate with driver included.</p>
+            <p class="text-[#6B7A8D] text-sm mt-2">Select a vehicle to see its 12-hour route fare and per-kilometre rate. Check what’s included in your fare. Tolls, parking, and driver expenses can vary by trip. We’ll confirm the total when you book.</p>
         </div>
 
         <div class="bg-white rounded-[12px] border border-[#e5e7eb] shadow-sm overflow-x-auto">
@@ -334,13 +336,13 @@
                                 ? '₹' . number_format((float) $defaultFare->round_trip_fare)
                                 : ($route->forward_round_trip_fare ? '₹' . number_format((float) $route->forward_round_trip_fare) : ($route->forward_one_way_fare ? '₹' . number_format((float) $route->forward_one_way_fare) : 'Price on request')));
 
-                        $initVehName = $defaultVeh?->display_name ?? 'Standard Cab';
+                        $initVehName = $defaultVeh?->display_name ?? 'Standard Taxi';
 
                         $initSpecs = '';
                         if ($defaultVeh) {
                             $initSpecs = '₹' . round($defaultVeh->price_per_km ?? 13) . '/km • Avg ' . ($defaultVeh->min_km_per_day ?? 300) . ' km/day';
                         } else {
-                            $initSpecs = 'AC cab with verified driver';
+                            $initSpecs = 'AC taxi with verified driver';
                         }
                     @endphp
                     <tr class="hover:bg-[#FDFDFC] transition-colors"
@@ -379,7 +381,7 @@
                                 </select>
                             @else
                                 <span class="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md text-[0.72rem] font-medium">
-                                    Standard AC Cab
+                                    Standard AC Taxi
                                 </span>
                             @endif
                             <div class="mt-1.5 space-y-0.5">
@@ -420,7 +422,7 @@
                 Services
             </span>
             <h2 class="font-display text-[1.9rem] md:text-[2.6rem] font-bold text-[#16100E] leading-tight">
-                Why Choose Our Cab Services?
+                Why Choose Our Taxi Services?
             </h2>
             <p class="text-[#6B7A8D] text-xs sm:text-sm mt-2">
                 Trusted by thousands of travelers for White Rann tours, Bhuj city transfers, and Gujarat outstation travel.
@@ -442,7 +444,7 @@
                     </svg>
                 </div>
                 <h3 class="font-display font-bold text-[1.15rem] text-[#16100E] mb-2">Clean & Sanitized Fleet</h3>
-                <p class="text-xs text-[#6B7A8D] leading-relaxed mb-5">Spotless interior, chilled air-conditioning, and luggage carriers on all outstation cabs.</p>
+                <p class="text-xs text-[#6B7A8D] leading-relaxed mb-5">Spotless interior, chilled air-conditioning, and luggage carriers on all outstation taxis.</p>
                 
                 <div class="flex flex-wrap gap-1.5 mb-6">
                     <span class="text-[0.7rem] text-[#4b5563] bg-[#F6F3EC] px-2.5 py-1 rounded-md font-medium flex items-center gap-1.5">
@@ -463,7 +465,7 @@
                     </span>
                 </div>
 
-                <a href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Hi! I want to enquire about clean & sanitized cabs for Kutch travel.') }}"
+                <a href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Hi! I want to enquire about clean & sanitized taxis for Kutch travel.') }}"
                    class="mt-auto border border-emerald-500/30 hover:border-emerald-500 text-emerald-600 bg-emerald-500/[0.04] hover:bg-[#25D366] hover:text-white py-2.5 px-4 rounded-full font-bold text-[0.8rem] transition-all duration-300 w-full justify-center flex items-center gap-2"
                    target="_blank">
                     <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
@@ -684,7 +686,7 @@
 
         const roundtrip = opt.getAttribute('data-roundtrip');
         const specs = opt.getAttribute('data-specs');
-        const vehName = opt.getAttribute('data-veh-name') || 'Cab';
+        const vehName = opt.getAttribute('data-veh-name') || 'Taxi';
         const routeTitle = row.getAttribute('data-route-title') || 'Taxi Route';
         const waNumber = row.getAttribute('data-wa-number') || '';
 

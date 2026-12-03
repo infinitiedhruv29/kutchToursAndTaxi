@@ -1,8 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'Contact Us & Bookings — Kutch Tours & Taxi')
+@section('title', 'Get a Bhuj Taxi Quote | Kutch Tours & Taxi')
+@section('meta_description', 'Get a taxi quote from Bhuj. Share your pickup point, destination, travel date and group size by phone or WhatsApp.')
+@section('og_title', 'Get a Bhuj Taxi Quote | Kutch Tours & Taxi')
+@section('og_description', 'Get a taxi quote from Bhuj. Share your pickup point, destination, travel date and group size by phone or WhatsApp.')
 @section('canonical', route('contact'))
-@section('meta_description', 'Contact Kutch Tours & Taxi in Bhuj, Gujarat. Inquire about tour packages, taxi fares, airport pickups, and White Rann permits. Instant WhatsApp chat.')
 @section('page_name', 'Contact')
 
 @section('content')
@@ -27,7 +29,7 @@
             Get in Touch With Our Team
         </h1>
         <p class="text-white/70 text-sm md:text-base max-w-[560px] mx-auto">
-            Have questions about tour packages, cab availability, or road routes? Reach out on WhatsApp or phone for immediate assistance.
+            Get a taxi quote from Bhuj. Share your pickup point, destination, travel date and group size by phone or WhatsApp.
         </p>
     </div>
 </div>
@@ -41,9 +43,9 @@
             <div class="bg-white p-7 sm:p-8 rounded-[14px] border border-[#e5e7eb] shadow-sm">
                 <div class="mb-5">
                     <span class="text-xs font-bold uppercase tracking-wide block mb-1" style="color: var(--orange);">Quick Proposal</span>
-                    <h3 class="font-display font-bold text-xl md:text-2xl text-[#16100E] mb-1.5">Send an Instant Booking Inquiry</h3>
+                    <h3 class="font-display font-bold text-xl md:text-2xl text-[#16100E] mb-1.5">Where Can We Take You?</h3>
                     <p class="text-[#6B7A8D] text-xs leading-relaxed">
-                        Fill out the quick details below, and click "Send to WhatsApp". It will instantly format your request and open WhatsApp directly. No sign up required!
+                        Share your pickup point, travel date, and how many people are travelling. Include any planned stops or a return journey, and we’ll put together a quote for the full trip.
                     </p>
                 </div>
 
@@ -68,11 +70,11 @@
                                 <option value="Tour Package (2N/3D Kutch Classic)">Tour Package — 2N3D Kutch Classic</option>
                                 <option value="Tour Package (3N/4D White Rann & Dholavira)" selected>Tour Package — 3N4D White Rann & Dholavira</option>
                                 <option value="Tour Package (4N/5D Kutch Grand Explorer)">Tour Package — 4N5D Kutch Grand Explorer</option>
-                                <option value="AC Cab Hire (Swift Dzire 4 Seater)">AC Cab — Swift Dzire (4 Seater)</option>
-                                <option value="AC Cab Hire (Maruti Ertiga 6 Seater)">AC Cab — Maruti Ertiga (6 Seater)</option>
-                                <option value="AC Cab Hire (Toyota Innova 7 Seater)">AC Cab — Toyota Innova (7 Seater)</option>
+                                <option value="AC Taxi Hire (Swift Dzire 4 Seater)">AC Taxi — Swift Dzire (4 Seater)</option>
+                                <option value="AC Taxi Hire (Maruti Ertiga 6 Seater)">AC Taxi — Maruti Ertiga (6 Seater)</option>
+                                <option value="AC Taxi Hire (Toyota Innova 7 Seater)">AC Taxi — Toyota Innova (7 Seater)</option>
                                 <option value="Tempo Traveller (12 to 17 Seater)">Group — Force Tempo Traveller / Urbania</option>
-                                <option value="Custom Itinerary / Outstation Route">Custom Itinerary / Outstation Cab</option>
+                                <option value="Custom Itinerary / Outstation Route">Custom Itinerary / Outstation Taxi</option>
                             </select>
                         </div>
                         <div>
@@ -130,11 +132,11 @@
                             </div>
                         </div>
                         <p class="text-[0.75rem] text-[#16100E]/75 mb-3 leading-relaxed">
-                            Send dates &amp; cab requirements. Response within 5–10 mins.
+                            Send dates &amp; taxi requirements. Response within 5–10 mins.
                         </p>
                     </div>
                     <a id="btn-contact-wa-direct"
-                       href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Hi! I want to inquire about Kutch tour packages and cabs.') }}"
+                       href="https://wa.me/{{ $waNumber }}?text={{ urlencode('Hi! I want to inquire about Kutch tour packages and taxis.') }}"
                        target="_blank"
                        class="w-full bg-[#25D366] hover:bg-[#20ba5a] text-white py-2 px-3 rounded-[6px] font-bold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-sm">
                         <span>Chat on WhatsApp</span>

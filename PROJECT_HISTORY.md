@@ -1702,3 +1702,21 @@ The project includes a robust administrative management portal for taxi routes, 
   - Updated `resources/views/admin/destinations/cell.blade.php` to resolve destination thumbnail URLs from `public_path` via `asset()` when present, falling back to `Storage::disk('public')->url()`.
 - **Pending Tasks**:
   - None. Committed to local `main`.
+
+---
+
+### Frontend Copy, SEO Metadata & Terminology Refinement
+- **Date**: 2026-12-03
+- **Feature**: Refine Public Page Copy, Meta Tags, and Cab-to-Taxi Terminology
+- **Files Modified**:
+  - `resources/views/about.blade.php`
+  - `resources/views/contact.blade.php`
+  - `resources/views/gallery.blade.php`
+  - `resources/views/index.blade.php`
+  - `resources/views/taxi.blade.php`
+  - `PROJECT_HISTORY.md`
+- **Logic Changes**:
+  - Updated SEO titles, meta descriptions, OG tags, and keywords across public Blade pages (`about`, `contact`, `gallery`, `index`, `taxi`).
+  - Standardized copy and terminology from "cab(s)" to "taxi(s)" and refined hero/section/CTA messaging.
+- **Pending Tasks**:
+  - None. Committed to local `main`.

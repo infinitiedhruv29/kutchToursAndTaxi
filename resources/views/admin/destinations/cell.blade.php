@@ -2,8 +2,12 @@
 @switch($column)
     @case('destination')
         <div class="flex min-w-48 items-center gap-3">
-            @if ($destination->image_path)<img src="{{ Storage::disk('public')->url($destination->image_path) }}" alt="{{ $destination->image_alt ?? '' }}" class="size-12 shrink-0 rounded-lg object-cover" loading="lazy">
-            @else<span class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-400 dark:bg-slate-800"><x-admin.icon name="route" /></span>@endif
+            @if ($destination->image_path)
+                @php($imageUrl = file_exists(public_path($destination->image_path)) ? asset($destination->image_path) : Storage::disk('public')->url($destination->image_path))
+                <img src="{{ $imageUrl }}" alt="{{ $destination->image_alt ?? '' }}" class="size-12 shrink-0 rounded-lg object-cover" loading="lazy">
+            @else
+                <span class="flex size-12 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-400 dark:bg-slate-800"><x-admin.icon name="route" /></span>
+            @endif
             <a href="{{ $editUrl }}" data-return-link class="break-words rounded-sm font-semibold text-slate-900 hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-brand-600 dark:text-slate-100 dark:hover:text-brand-200">{{ $destination->name }}</a>
         </div>
         @break

@@ -1684,3 +1684,21 @@ The project includes a robust administrative management portal for taxi routes, 
   - Added `/optimize-clean` route in `routes/web.php` to run `optimize:clear`.
 - **Pending Tasks**:
   - None. Committed to local `main`.
+
+---
+
+### Sitemap, Robots.txt & Admin Destination Cell Image Fix
+- **Date**: 2026-12-03
+- **Feature**: Simplify Sitemap, Update `robots.txt`, and Fix Admin Destination Thumbnail URL
+- **Files Modified**:
+  - `app/Http/Controllers/SitemapController.php`
+  - `resources/views/sitemap.blade.php`
+  - `public/robots.txt`
+  - `resources/views/admin/destinations/cell.blade.php`
+  - `PROJECT_HISTORY.md`
+- **Logic Changes**:
+  - Simplified `SitemapController::index()` and `sitemap.blade.php` to emit `<loc>` URLs without `<changefreq>`/`<priority>` and conditional `<lastmod>` for packages.
+  - Updated `public/robots.txt` to disallow `/admin$` and use the full canonical `https://kutchtoursandtaxi.com/sitemap.xml` URL.
+  - Updated `resources/views/admin/destinations/cell.blade.php` to resolve destination thumbnail URLs from `public_path` via `asset()` when present, falling back to `Storage::disk('public')->url()`.
+- **Pending Tasks**:
+  - None. Committed to local `main`.

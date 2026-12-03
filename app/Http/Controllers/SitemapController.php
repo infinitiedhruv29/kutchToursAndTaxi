@@ -14,12 +14,12 @@ class SitemapController extends Controller
             ->get();
 
         $staticRoutes = [
-            ['url' => route('home'), 'priority' => '1.0', 'changefreq' => 'daily'],
-            ['url' => route('packages'), 'priority' => '0.9', 'changefreq' => 'weekly'],
-            ['url' => route('taxi'), 'priority' => '0.9', 'changefreq' => 'weekly'],
-            ['url' => route('gallery'), 'priority' => '0.7', 'changefreq' => 'monthly'],
-            ['url' => route('about'), 'priority' => '0.6', 'changefreq' => 'monthly'],
-            ['url' => route('contact'), 'priority' => '0.7', 'changefreq' => 'monthly'],
+            route('home'),
+            route('taxi'),
+            route('gallery'),
+            route('about'),
+            route('contact'),
+            route('packages'),
         ];
 
         return response()
